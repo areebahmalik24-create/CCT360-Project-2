@@ -274,4 +274,32 @@ summary:focus-visible {
 
 .sidebar-item h3 {
     font-size: 1.1rem;
+} 
+
+/* Contact page styling */
+.contact-panel {
+    max-width: 800px;
+    margin: 32px auto;
+    padding: 24px;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+}
+
+.contact-panel label {
+    font-weight: bold;
+}
+
+.contact-panel .form-control {
+    background-color: var(--page-bg);
+    color: var(--page-text);
+}
+
+#characterCount {
+    font-size: 0.9rem;
+    text-align: right;
+    margin-top: 8px;
+}
+
+#formStatus {
+    font-weight: bold;
 }

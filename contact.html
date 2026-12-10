@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,176 +8,170 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar md:navbar-expand bg-1 fg-2">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">MLUTM</a>
+    <header>
+        <nav class="navbar md:navbar-expand bg-1 fg-2">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">MLUTM</a>
 
-            <button class="btn-icon navbar-toggler" type="button"
-                data-bs-toggle="drawer"
-                data-bs-target="#navbarNav"
-                aria-controls="navbarNav"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" aria-hidden="true"></span>
-            </button>
+                <button class="btn-icon navbar-toggler" type="button"
+                    data-bs-toggle="drawer" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
 
-            <dialog class="drawer drawer-end" id="navbarNav"
-                aria-labelledby="navbarNavLabel">
-                <div class="drawer-header">
-                    <h2 class="drawer-title" id="navbarNavLabel">Menu</h2>
-                    <button type="button" class="btn-close"
-                        data-bs-dismiss="drawer"
-                        aria-label="Close"></button>
-                </div>
+                <dialog class="drawer drawer-end" id="navbarNav"
+                    aria-labelledby="navbarNavLabel">
+                    <div class="drawer-header">
+                        <span class="drawer-title" id="navbarNavLabel">Menu</span>
+                        <button class="btn-close" type="button"
+                            data-bs-dismiss="drawer" aria-label="Close"></button>
+                    </div>
 
-                <div class="drawer-body">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link"
-                                href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link"
-                                href="index.html#about">About Us</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active"
-                                aria-current="page"
-                                href="contact.html">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-            </dialog>
-        </div>
-    </nav>
+                    <div class="drawer-body">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="detail.html">Event Details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page"
+                                    href="contact.html">Contact</a>
+                            </li>
+                        </ul>
 
-    <!-- Contact page -->
-    <main class="container mt-5">
-        <h1>Contact MLUTM</h1>
-        <p>
-            Interested in learning more about Muslims in Law
-            at UTM? Send us a message using the form below.
+                        <div class="nav-tools">
+                            <button class="btn btn-solid theme-primary"
+                                type="button" id="themeToggle"
+                                aria-pressed="false">Dark mode</button>
+
+                            <span class="badge" id="savedCount"
+                                aria-live="polite">Saved: 0</span>
+                        </div>
+                    </div>
+                </dialog>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mt-4 mb-5">
+
+        <h1>Get in Touch</h1>
+
+        <p class="lead">
+            Have questions about our events or getting involved with MLUTM?
+            We would love to hear from you.
         </p>
 
-        <!-- Contact form -->
-        <form class="mx-auto mt-5">
+        <section class="contact-panel">
 
-            <div class="row g-4">
+            <h2>Contact Us</h2>
+            <p>All fields are required.</p>
+            <p>This is a demonstration form for a student project.
+                Messages are not sent or stored.</p>
 
-                <!-- First name -->
-                <div class="col-12 md:col-6">
-                    <div class="form-field">
+            <form id="contactForm">
+
+                <div class="row">
+
+                    <div class="md:col-6 mb-3">
                         <label for="firstName" class="form-label">
                             First Name
                         </label>
-                        <input type="text"
-                            class="form-control"
-                            id="firstName"
-                            name="firstName"
-                            required>
+                        <input type="text" class="form-control"
+                            id="firstName" name="firstName" required>
                     </div>
-                </div>
 
-                <!-- Last name -->
-                <div class="col-12 md:col-6">
-                    <div class="form-field">
+                    <div class="md:col-6 mb-3">
                         <label for="lastName" class="form-label">
                             Last Name
                         </label>
-                        <input type="text"
-                            class="form-control"
-                            id="lastName"
-                            name="lastName"
-                            required>
+                        <input type="text" class="form-control"
+                            id="lastName" name="lastName" required>
                     </div>
+
                 </div>
 
-                <!-- Email -->
-                <div class="col-12 md:col-6">
-                    <div class="form-field">
-                        <label for="email" class="form-label">
-                            Email
-                        </label>
-                        <input type="email"
-                            class="form-control"
-                            id="email"
-                            name="email"
-                            placeholder="name@example.com"
-                            required>
-                    </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+                    <input type="email" class="form-control"
+                        id="email" name="email" required>
                 </div>
 
-                <!-- Reason for contacting -->
-                <div class="col-12 md:col-6">
-                    <div class="form-field">
-                        <label for="contactReason" class="form-label">
-                            Reason for Contact
-                        </label>
-                        <select class="form-control"
-                            id="contactReason"
-                            name="contactReason"
-                            required>
-                            <option value="">Choose an option</option>
-                            <option value="events">
-                                Events and Workshops
-                            </option>
-                            <option value="membership">
-                                Club Membership
-                            </option>
-                            <option value="networking">
-                                Networking Opportunities
-                            </option>
-                            <option value="other">
-                                Other Questions
-                            </option>
-                        </select>
-                    </div>
+                <div class="mb-3">
+                    <label for="topic" class="form-label">Topic</label>
+
+                    <select class="form-control" id="topic"
+                        name="topic" required>
+                        <option value="">Select a topic</option>
+                        <option value="events">Events and Workshops</option>
+                        <option value="membership">Getting Involved</option>
+                        <option value="collaboration">Collaborations</option>
+                        <option value="general">General Inquiry</option>
+                    </select>
                 </div>
 
-                <!-- Message -->
-                <div class="col-12">
-                    <div class="form-field">
-                        <label for="message" class="form-label">
-                            Message
-                        </label>
-                        <textarea class="form-control"
-                            id="message"
-                            name="message"
-                            rows="5"
-                            required></textarea>
-                    </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+
+                    <textarea class="form-control" id="message"
+                        name="message" rows="5" maxlength="500"
+                        aria-describedby="characterCount"
+                        required></textarea>
+
+                    <p id="characterCount" aria-live="polite">
+                        0 / 500 characters
+                    </p>
                 </div>
 
-                <!-- Consent checkbox -->
-                <div class="col-12">
-                    <div class="form-field">
-                        <input type="checkbox"
-                            class="check"
-                            id="consent"
-                            name="consent"
-                            required>
-                        <label for="consent" class="form-label">
-                            I agree to be contacted about my message.
-                        </label>
-                    </div>
+                <div class="mb-3">
+                    <input type="checkbox" id="consent"
+                        name="consent" required>
+
+                    <label for="consent">
+                        I understand that this is a demonstration form.
+                    </label>
                 </div>
 
-            </div>
+                <button type="submit"
+                    class="btn btn-solid theme-primary">
+                    Send
+                </button>
 
-            <button type="submit"
-                class="btn-solid theme-primary mt-5">
-                Send Message
-            </button>
+                <p id="formStatus" role="status" class="mt-3"></p>
 
-        </form>
+            </form>
+
+        </section>
+
     </main>
 
-    <footer class="container mt-5">
-        <p>&copy; 2026 Muslims in Law at UTM</p>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-layout">
+            <div>
+                <p><strong>Muslims in Law at UTM</strong></p>
+                <p>Opportunity. Purpose. Possibility.</p>
+            </div>
+
+            <nav aria-label="Footer navigation">
+                <a href="index.html">Events</a>
+                <a href="detail.html">Event Details</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <p>&copy; 2026 MLUTM | Student Project</p>
+        </div>
     </footer>
 
 </body>
