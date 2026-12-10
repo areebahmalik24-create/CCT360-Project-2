@@ -224,4 +224,29 @@ summary:focus-visible {
         margin-left: auto;
     }
 }
+/* Saved event button state */
+.save-button.is-saved {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+}
 
+[data-bs-theme="dark"] .save-button.is-saved {
+    background-color: var(--cream);
+    border-color: var(--cream);
+    color: var(--navy);
+}
+/* Saved counter styling */
+#savedCount {
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 16px;
+    background-color: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius);
+}
+
+[data-bs-theme="dark"] #savedCount {
+    background-color: var(--cream);
+    color: var(--navy);
+}
