@@ -93,3 +93,66 @@ function setupSaveButtons() {
 }
 
 setupSaveButtons();
+
+
+// Display the selected event on the detail page
+function showEventDetails() {
+    const eventTitle = document.querySelector("#eventTitle");
+
+    if (eventTitle) {
+        const parameters = new URLSearchParams(window.location.search);
+        const eventId = Number(parameters.get("id"));
+
+        let selectedEvent = events[0];
+
+        events.forEach(function (event) {
+            if (event.id === eventId) {
+                selectedEvent = event;
+            }
+        });
+
+        eventTitle.textContent = selectedEvent.title;
+
+        document.querySelector("#eventDescription").textContent =
+            selectedEvent.description;
+
+        document.querySelector("#eventImage").src =
+            selectedEvent.image;
+
+        document.querySelector("#eventImage").alt =
+            selectedEvent.alt;
+
+        document.querySelector("#eventCategory").textContent =
+            selectedEvent.category;
+
+        document.querySelector("#eventDuration").textContent =
+            selectedEvent.duration;
+
+        document.querySelector("#eventLocation").textContent =
+            selectedEvent.location;
+    }
+}
+
+showEventDetails();
+
+// Show or hide additional event information
+function setupReadMore() {
+    const readMoreButton = document.querySelector("#readMoreButton");
+    const extraInformation = document.querySelector("#extraInformation");
+
+    if (readMoreButton) {
+        readMoreButton.addEventListener("click", function () {
+            if (extraInformation.hidden) {
+                extraInformation.hidden = false;
+                readMoreButton.textContent = "Show less";
+                readMoreButton.setAttribute("aria-expanded", "true");
+            } else {
+                extraInformation.hidden = true;
+                readMoreButton.textContent = "Read more";
+                readMoreButton.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+}
+
+setupReadMore();
