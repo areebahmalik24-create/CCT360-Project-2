@@ -42,3 +42,26 @@ function renderEvents() {
 }
 
 renderEvents();
+
+// Toggle between light and dark mode
+function setupDarkMode() {
+    const themeToggle = document.querySelector("#themeToggle");
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+            const currentTheme = document.documentElement.getAttribute("data-bs-theme");
+
+            if (currentTheme === "light") {
+                document.documentElement.setAttribute("data-bs-theme", "dark");
+                themeToggle.textContent = "Light mode";
+                themeToggle.setAttribute("aria-pressed", "true");
+            } else {
+                document.documentElement.setAttribute("data-bs-theme", "light");
+                themeToggle.textContent = "Dark mode";
+                themeToggle.setAttribute("aria-pressed", "false");
+            }
+        });
+    }
+}
+
+setupDarkMode();
