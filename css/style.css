@@ -250,3 +250,28 @@ summary:focus-visible {
     background-color: var(--cream);
     color: var(--navy);
 }
+
+/* Event detail page */
+.detail-image {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+.accordion-item {
+    background-color: var(--surface);
+    color: var(--page-text);
+    padding: var(--spacing);
+    margin-bottom: 8px;
+    border-radius: var(--radius);
+}
+
+.accordion-header {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.sidebar-item h3 {
+    font-size: 1.1rem;
+}
