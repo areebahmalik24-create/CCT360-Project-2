@@ -65,3 +65,31 @@ function setupDarkMode() {
 }
 
 setupDarkMode();
+
+
+// Toggle saved events and update the navbar counter
+function setupSaveButtons() {
+    const saveButtons = document.querySelectorAll(".save-button");
+    const savedCount = document.querySelector("#savedCount");
+    let totalSaved = 0;
+
+    saveButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const isSaved = button.classList.toggle("is-saved");
+
+            if (isSaved) {
+                button.textContent = "Saved";
+                button.setAttribute("aria-pressed", "true");
+                totalSaved++;
+            } else {
+                button.textContent = "Save";
+                button.setAttribute("aria-pressed", "false");
+                totalSaved--;
+            }
+
+            savedCount.textContent = "Saved: " + totalSaved;
+        });
+    });
+}
+
+setupSaveButtons();
