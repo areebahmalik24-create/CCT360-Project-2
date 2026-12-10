@@ -180,5 +180,48 @@ summary:focus-visible {
         align-items: flex-start;
     }
 }
+/* Keep card buttons aligned */
+.event-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
 
+.card-actions {
+    margin-top: auto;
+    padding-top: var(--spacing);
+}
+
+/* Display complete event images */
+.event-card img {
+    object-fit: contain;
+    background-color: var(--surface);
+}
+
+/* Improve button visibility in dark mode */
+[data-bs-theme="dark"] .btn-solid.theme-primary {
+    background-color: var(--cream);
+    border-color: var(--cream);
+    color: var(--navy);
+}
+
+[data-bs-theme="dark"] .btn-outline.theme-primary {
+    border: 1px solid var(--cream);
+    color: var(--cream);
+}
+/* Align navigation tools to the right on desktop */
+@media (min-width: 768px) {
+    .navbar .drawer {
+        flex: 1;
+    }
+
+    .navbar .drawer-body {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .nav-tools {
+        margin-left: auto;
+    }
+}
 
