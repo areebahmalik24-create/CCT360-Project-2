@@ -156,3 +156,36 @@ function setupReadMore() {
 }
 
 setupReadMore();
+
+
+// Update the live message character counter
+function setupCharacterCounter() {
+    const message = document.querySelector("#message");
+    const characterCount = document.querySelector("#characterCount");
+
+    if (message) {
+        message.addEventListener("input", function () {
+            characterCount.textContent =
+                message.value.length + " / 500 characters";
+        });
+    }
+}
+
+setupCharacterCounter();
+
+// Handle the demonstration contact form
+function setupContactForm() {
+    const contactForm = document.querySelector("#contactForm");
+    const formStatus = document.querySelector("#formStatus");
+
+    if (contactForm) {
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            formStatus.textContent =
+                "Thank you! Your demonstration form is complete. No message was sent.";
+        });
+    }
+}
+
+setupContactForm();
